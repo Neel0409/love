@@ -35,48 +35,46 @@ function start(){
   `Joile mein aapdu new couple name aapyu mein 😎 
    <span class="forever">Forever</span> <span class="emoji">💞</span>`;
 
- typeWriter("#𝓝𝓮𝓲𝓷𝓪", "#introHash", 90);
- animate("💞");
-
- setTimeout(()=>{
-  document.getElementById("introPage").classList.add("hidden");
-  document.getElementById("day").classList.remove("hidden");
-  i = 0;
-  load();
- },12000);
+ // ✅ Yahan sirf original #𝓝𝓮𝓲𝓷𝓪 hi use karenge
+ typeWriter("#𝓝𝓮𝓲𝓷𝓪", "#introHash", 90).then(()=>{
+   animate("💞");
+   setTimeout(()=>{
+     document.getElementById("introPage").classList.add("hidden");
+     document.getElementById("day").classList.remove("hidden");
+     i = 0;
+     load();
+   }, 5000);
+ });
 }
 
 /* LOAD DAY */
-function load(){
-
+async function load(){
  let d = days[i];
-
  document.body.className = d.b;
  document.getElementById("title").innerText = d.t;
  document.getElementById("progress").style.width = ((i+1)/days.length*100) + "%";
  document.getElementById("options").innerHTML = "";
  document.getElementById("question").innerHTML = "";
 
-
 /* ROSE */
  if(d.b === "rose"){
-  typeWriter("Sorry for the late wish, original flower to nathi pn atyare aana thi kaam chalavi lais please?? 🌹","#question",55);
+  await typeWriter("Sorry for the late wish, original flower to nathi pn atyare aana thi kaam chalavi lais please?? 🌹","#question",45);
   animate("🌹");
   setTimeout(()=>{
     document.getElementById("question").innerText = d.q;
     createOptions(d);
-  },10000);
+  },3000);
   return;
  }
 
 /* PROPOSE */
  if(d.b === "propose"){
-  typeWriter("Mein aaj sudhi propose pn nathi karyu… pn aa just mari jaan mate 💖","#question",55);
+  await typeWriter("Mein aaj sudhi propose pn nathi karyu… pn aa just mari jaan mate 💖","#question",45);
   animate("💖");
   setTimeout(()=>{
     document.getElementById("question").innerText = d.q;
     createOptions(d);
-  },8000);
+  },4000);
   return;
  }
 
@@ -89,9 +87,9 @@ function load(){
     b.innerText = "Yes 😘";
     b.onclick = ()=>{
       document.getElementById("options").innerHTML="";
-      typeWriter("AAma Tare Naa Padva Mate Mein Koi Option j Nato Rakhyo 😄🍫","#question",55);
+      typeWriter("AAma Tare Naa Padva Mate Mein Koi Option j Nato Rakhyo 😄🍫","#question",45);
       animate("🍫");
-      setTimeout(()=>{ i++; load(); },12000);
+      setTimeout(()=>{ i++; load(); },8000);
     };
     document.getElementById("options").appendChild(b);
   });
@@ -117,7 +115,7 @@ Forever 🤝`;
 
 /* HUG */
  if(d.b === "hug"){
-  typeWriter(
+  await typeWriter(
 `Aapda Mate 365 days Hug Day che 🤗
 
 Aa hug ma badhu samai jase…
@@ -131,12 +129,12 @@ Tya aa hug bolse ❤️
 Bas ek tight hug…
 Ane badhu theek thai jase 🤍🤗
 
-Always Yours 💞`,
+`,
   "#question",
-  45
+  35
   );
   animate("🤗");
-  setTimeout(()=>{ i++; load(); },15000);
+  setTimeout(()=>{ i++; load(); },13000);
   return;
  }
 
@@ -155,11 +153,11 @@ Always Yours 💞`,
     let b = document.createElement("button");
     b.className = "btn";
     b.innerText = opt;
-    b.onclick = ()=>{
+    b.onclick = async ()=>{
       document.getElementById("options").innerHTML="";
-      typeWriter(`Surprise!!! 😍\nAa vakhte aapde jaisu: ${travelOptions[opt]}\n\nTaiyar thai jaje mari jaan!\n\n  Sceen shot padi ne mokl mne 😄😄 🚗💨`,"#question",55);
+      await typeWriter(`Surprise!!! 😍\nAa vakhte aapde jaisu: ${travelOptions[opt]}\n\nTaiyar thai jaje mari jaan!\n\n  Sceen shot padi ne mokl mne 😄😄 🚗💨`,"#question",40);
       animate("🚗");
-      setTimeout(()=>{ i++; load(); },14000);
+      setTimeout(()=>{ i++; load(); },5000);
     };
     document.getElementById("options").appendChild(b);
   });
@@ -167,9 +165,8 @@ Always Yours 💞`,
  }
 
 /* ANNIVERSARY */
-if(d.b === "anniversary"){
-
-  typeWriter(
+ if(d.b === "anniversary"){
+  await typeWriter(
 `7 varsh no samay kyare vityo khabar j na padi...
 
 Hasya, masti, jhaghdya, ane pyaar pn bauj karyo ❤️  
@@ -194,14 +191,12 @@ Thank you for being my everything.
 Here is to our forever! 🥂✨  
 
 I love you jaan ❤️`,
-    "#question",
-    45
+    "#question", 35
   );
 
   animate("✨");
 
-  // 35 sec baad extra message
-  setTimeout(()=>{
+  setTimeout(async ()=>{
     let msg = document.createElement("p");
     msg.innerHTML = `
     <br><br>
@@ -211,22 +206,21 @@ I love you jaan ❤️`,
     `;
     document.getElementById("question").appendChild(msg);
     animate("💖");
-  },20000);
+  },10000);
 
-  // 15 sec baad final page
   setTimeout(()=>{
     end();
-  },15000);
+  },20000);
 
   return;
-}
+ }
 }
 
 /* OPTIONS */
 function createOptions(d){
  d.o.forEach((x,j)=>{
   let b=document.createElement("button");
-  b.className="btn";
+  b.className = "btn";
   b.innerText=x;
   b.onclick=()=>check(j===d.c);
   document.getElementById("options").appendChild(b);
@@ -263,49 +257,38 @@ function showPopup(t){
  setTimeout(()=>p.classList.remove("show"),2000);
 }
 
-/* EMOJI CONTINUOUS BACKGROUND */
+/* EMOJI BACKGROUND */
 let emojiInterval = null;
-
 function animate(e){
  const bg = document.getElementById("bg");
  if(!bg) return;
-
- // Purana interval band karo (warna speed double hoti jayegi)
  if(emojiInterval) clearInterval(emojiInterval);
-
- // Background clear ek hi baar kare
  bg.innerHTML = "";
-
- // Continuous emoji create honge
  emojiInterval = setInterval(()=>{
-
    let s = document.createElement("div");
    s.className = "float";
    s.innerText = e;
-
    s.style.left = Math.random()*100 + "vw";
-   s.style.animationDuration = (Math.random()*3+3) + "s";
-
+   s.style.animationDuration = (Math.random()*3+2) + "s";
    bg.appendChild(s);
-
-   // 6 sec baad remove ho jaye
-   setTimeout(()=>{
-     s.remove();
-   },6000);
-
- },500); // har 0.5 sec me naya emoji
+   setTimeout(()=>{ s.remove(); },6000);
+ },500);
 }
 
-/* TYPEWRITER */
-function typeWriter(text,selector,speed){
- let el=document.querySelector(selector);
- if(!el) return;
- el.innerHTML="";
- let idx=0;
- let timer=setInterval(()=>{
-  el.innerHTML+=text.charAt(idx);
-  idx++;
-  if(idx>=text.length) clearInterval(timer);
- },speed);
-
+/* TYPEWRITER PROMISE */
+function typeWriter(text, selector, speed){
+ return new Promise((resolve)=>{
+   let el=document.querySelector(selector);
+   if(!el) { resolve(); return; }
+   el.innerHTML="";
+   let idx=0;
+   let timer=setInterval(()=>{
+     el.innerHTML+=text.charAt(idx);
+     idx++;
+     if(idx>=text.length){
+       clearInterval(timer);
+       resolve();
+     }
+   }, speed);
+ });
 }
